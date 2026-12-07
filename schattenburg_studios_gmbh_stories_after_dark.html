@@ -1,0 +1,2263 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCHATTENBURG STUDIOS GmbH | Stories after dark.</title>
+  <meta name="description" content="SCHATTENBURG STUDIOS GmbH aus Fischbachau, Bayern – Unabhängiges Filmstudio für cineastische Filmproduktionen, Hörspiele, Kreativprojekte und SCHATTENBURG KI." />
+  <meta name="keywords" content="Schattenburg Studios, Filmproduktion Bayern, Fischbachau, Hörspiele, Die Stunde, Der flüsternde Wald, Schattenburg KI, Stories after dark" />
+  <meta name="author" content="SCHATTENBURG STUDIOS GmbH" />
+  <meta name="theme-color" content="#070709" />
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SCHATTENBURG STUDIOS GmbH — Stories after dark." />
+  <meta property="og:description" content="Wir erzählen Geschichten, die bleiben. Filme, Hörspiele, Kreativprojekte und SCHATTENBURG KI aus Fischbachau, Bayern." />
+  <meta property="og:locale" content="de_DE" />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070709'/%3E%3Cpath d='M18 44L32 16L46 44H38L32 31L26 44H18Z' fill='%23F5F5F7'/%3E%3Ccircle cx='32' cy='47' r='3.5' fill='%238B5CF6'/%3E%3C/svg%3E" />
+
+  <!-- Moderne Typografie: Space Grotesk, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & BASIS-STYLES (A24 / Creative-Tech Dark Aesthetic)
+       ========================================================================== */
+    :root {
+      --bg-void: #070709;
+      --bg-anthracite: #0E0E13;
+      --bg-card: #14141B;
+      --bg-card-hover: #191922;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-violet: rgba(139, 92, 246, 0.35);
+
+      --text-primary: #F5F5F7;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
+
+      --accent-violet: #7C3AED;
+      --accent-violet-bright: #9333EA;
+      --accent-violet-soft: rgba(124, 58, 237, 0.14);
+      --glow-violet: 0 0 40px rgba(124, 58, 237, 0.28);
+
+      --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    ::selection {
+      background: rgba(124, 58, 237, 0.45);
+      color: #FFFFFF;
+    }
+
+    /* Subtiles Filmkorn-Overlay für cineastische Tiefe */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 2.5rem;
+      }
+    }
+
+    /* Typografie-Helfer */
+    .font-display {
+      font-family: var(--font-display);
+      letter-spacing: -0.03em;
+    }
+
+    .font-mono-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .section-padding {
+      padding: 6.5rem 0;
+      position: relative;
+    }
+
+    @media (min-width: 1024px) {
+      .section-padding {
+        padding: 8.5rem 0;
+      }
+    }
+
+    /* Trennlinien zwischen Sektionen */
+    .section-divider {
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.08) 30%, rgba(124,58,237,0.28) 50%, rgba(255,255,255,0.08) 70%, transparent 100%);
+    }
+
+    /* ==========================================================================
+       BUTTONS & INTERAKTIVE ELEMENTE
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.625rem;
+      padding: 0.875rem 1.65rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.35s var(--transition-smooth), box-shadow 0.35s var(--transition-smooth), background-color 0.35s var(--transition-smooth), border-color 0.35s var(--transition-smooth);
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: #F5F5F7;
+      color: #070709;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: #FFFFFF;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      border-color: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(139, 92, 246, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .btn-violet {
+      background: linear-gradient(135deg, #7C3AED 0%, #9333EA 100%);
+      color: #FFFFFF;
+      font-weight: 600;
+      border-color: rgba(196, 181, 253, 0.25);
+      box-shadow: 0 8px 28px rgba(124, 58, 237, 0.35);
+    }
+
+    .btn-violet:hover {
+      background: linear-gradient(135deg, #8B5CF6 0%, #A855F7 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 38px rgba(139, 92, 246, 0.52);
+    }
+
+    /* ==========================================================================
+       NAVIGATION (Fixiert, Glas-Effekt, Mobile-Drawer)
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      padding: 1.15rem 0;
+      transition: background-color 0.4s ease, padding 0.4s ease, border-color 0.4s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    .navbar.scrolled {
+      background-color: rgba(7, 7, 9, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding: 0.85rem 0;
+      border-bottom-color: var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(145deg, #181820, #0C0C10);
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 20px rgba(124, 58, 237, 0.2);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: 0.06em;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 2.1rem;
+      list-style: none;
+    }
+
+    @media (min-width: 960px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 400;
+      position: relative;
+      padding: 0.35rem 0;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 1.5px;
+      background: linear-gradient(90deg, #7C3AED, #C084FC);
+      transition: width 0.35s var(--transition-smooth);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text-primary);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-ki-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.16);
+      border: 1px solid rgba(139, 92, 246, 0.42);
+      color: #E9D5FF;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .nav-ki-pill:hover {
+      background: rgba(124, 58, 237, 0.3);
+      border-color: rgba(167, 139, 250, 0.75);
+      box-shadow: 0 0 24px rgba(124, 58, 237, 0.35);
+      color: #FFFFFF;
+    }
+
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #A855F7;
+      box-shadow: 0 0 8px #A855F7;
+      animation: pulseGlow 2.4s infinite ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    /* Mobile Menu Toggle */
+    .mobile-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    @media (min-width: 960px) {
+      .mobile-toggle {
+        display: none;
+      }
+    }
+
+    /* Mobile Overlay Menu */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      background: rgba(7, 7, 9, 0.96);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 2rem 3rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-12px);
+      transition: opacity 0.35s var(--transition-smooth), transform 0.35s var(--transition-smooth);
+    }
+
+    .mobile-menu.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .mobile-menu-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .mobile-menu-links a {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-decoration: none;
+      display: inline-block;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .mobile-menu-links a:hover {
+      color: #C084FC;
+      transform: translateX(6px);
+    }
+
+    /* ==========================================================================
+       HERO-BEREICH (Cineastisch, Dunkle Aurora, Partikel-Canvas)
+       ========================================================================== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8.5rem 0 5.5rem;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 25%, #13101E 0%, #09090D 48%, #070709 100%);
+    }
+
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Subtile animierte violette Licht-Aurora */
+    .hero-aurora {
+      position: absolute;
+      width: 680px;
+      height: 680px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.16) 0%, rgba(147, 51, 234, 0.05) 45%, transparent 72%);
+      filter: blur(60px);
+      top: -12%;
+      right: -8%;
+      pointer-events: none;
+      z-index: 1;
+      animation: auroraFloat 16s ease-in-out infinite alternate;
+    }
+
+    .hero-aurora-secondary {
+      position: absolute;
+      width: 540px;
+      height: 540px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(88, 28, 135, 0.14) 0%, transparent 70%);
+      filter: blur(70px);
+      bottom: -15%;
+      left: -10%;
+      pointer-events: none;
+      z-index: 1;
+      animation: auroraFloat 20s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes auroraFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-35px, 28px) scale(1.08); }
+    }
+
+    /* Cineastische Letterbox-Vignette oben & unten */
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7,7,9,0.55) 0%, transparent 25%, transparent 72%, #070709 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 5;
+      max-width: 880px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-claim {
+      color: #C4B5FD;
+      font-style: italic;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      letter-spacing: 0.03em;
+      text-transform: none;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6.2vw, 4.85rem);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      color: #FFFFFF;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title span {
+      background: linear-gradient(180deg, #FFFFFF 35%, #A1A1AA 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.05rem, 1.9vw, 1.28rem);
+      color: var(--text-secondary);
+      max-width: 650px;
+      line-height: 1.7;
+      font-weight: 300;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .hero-meta-bar {
+      margin-top: 4.5rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .meta-item-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .meta-item-value {
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       SEKTIONS-HEADER
+       ========================================================================== */
+    .section-header {
+      max-width: 720px;
+      margin-bottom: 3.75rem;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #A78BFA;
+      margin-bottom: 0.85rem;
+    }
+
+    .section-tag::before {
+      content: '';
+      width: 18px;
+      height: 1.5px;
+      background: #7C3AED;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1.12;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+
+    .section-lead {
+      color: var(--text-secondary);
+      font-size: 1.06rem;
+      line-height: 1.7;
+    }
+
+    /* ==========================================================================
+       PROJEKTE SEKTION (Cineastische Poster-Karten & Modals)
+       ========================================================================== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1080px) {
+      .projects-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.45s var(--transition-smooth), border-color 0.45s ease, box-shadow 0.45s ease;
+      position: relative;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-violet);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65), 0 0 32px rgba(124, 58, 237, 0.14);
+    }
+
+    .poster-wrapper {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #0B0B10;
+    }
+
+    @media (min-width: 1080px) {
+      .poster-wrapper {
+        aspect-ratio: 4 / 4.4;
+      }
+    }
+
+    .poster-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: contrast(1.08) brightness(0.76) saturate(0.85);
+      transition: transform 0.75s var(--transition-smooth), filter 0.55s ease;
+    }
+
+    .project-card:hover .poster-img {
+      transform: scale(1.06);
+      filter: contrast(1.12) brightness(0.86) saturate(0.95);
+    }
+
+    .poster-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7,7,9,0.18) 0%, rgba(7,7,9,0.45) 55%, #14141B 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.25rem;
+    }
+
+    .poster-badges {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .badge-pill {
+      padding: 0.32rem 0.72rem;
+      border-radius: 999px;
+      background: rgba(7, 7, 9, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #E4E4E7;
+    }
+
+    .badge-pill.violet {
+      border-color: rgba(139, 92, 246, 0.45);
+      color: #DDD6FE;
+    }
+
+    .poster-caption {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .project-body {
+      padding: 1.5rem 1.75rem 1.85rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #FFFFFF;
+      margin-bottom: 0.65rem;
+    }
+
+    .project-desc {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      line-height: 1.65;
+      margin-bottom: 1.65rem;
+      flex-grow: 1;
+    }
+
+    .project-btn {
+      width: 100%;
+      justify-content: space-between;
+      padding: 0.8rem 1.15rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+    }
+
+    .project-card:hover .project-btn {
+      background: rgba(124, 58, 237, 0.16);
+      border-color: rgba(139, 92, 246, 0.45);
+      color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       SCHATTENBURG TECHNOLOGY & SCHATTENBURG KI (Highlight-Sektion)
+       ========================================================================== */
+    .tech-section {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tech-showcase {
+      position: relative;
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(22, 20, 32, 0.92) 0%, rgba(11, 11, 16, 0.96) 100%);
+      border: 1px solid rgba(139, 92, 246, 0.34);
+      padding: 2.25rem;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 65px rgba(124, 58, 237, 0.14);
+      overflow: hidden;
+    }
+
+    @media (min-width: 960px) {
+      .tech-showcase {
+        padding: 4rem;
+      }
+    }
+
+    /* Ambient violetter Glow im Tech-Container */
+    .tech-glow-orb {
+      position: absolute;
+      top: -120px;
+      right: -80px;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.26) 0%, rgba(124, 58, 237, 0.08) 45%, transparent 72%);
+      filter: blur(45px);
+      pointer-events: none;
+    }
+
+    .tech-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    @media (min-width: 980px) {
+      .tech-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 3.5rem;
+      }
+    }
+
+    .tech-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.18);
+      border: 1px solid rgba(167, 139, 250, 0.4);
+      color: #DDD6FE;
+      margin-bottom: 1.35rem;
+    }
+
+    .tech-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.1;
+      margin-bottom: 1.15rem;
+    }
+
+    .tech-desc {
+      font-size: 1.1rem;
+      color: #D4D4D8;
+      line-height: 1.72;
+      margin-bottom: 1.75rem;
+      max-width: 560px;
+    }
+
+    .tech-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 2.35rem;
+    }
+
+    .tech-pill {
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .tech-pill svg {
+      color: #A78BFA;
+    }
+
+    /* Stilisiertes KI-Interface-Vorschaufenster */
+    .ki-terminal-card {
+      background: rgba(8, 8, 12, 0.88);
+      border: 1px solid rgba(139, 92, 246, 0.28);
+      border-radius: 20px;
+      padding: 1.4rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .ki-terminal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .window-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .window-dots span:first-child {
+      background: #8B5CF6;
+    }
+
+    .ki-chat-stream {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .ki-msg {
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      line-height: 1.55;
+    }
+
+    .ki-msg.user {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      color: #E4E4E7;
+      align-self: flex-end;
+      max-width: 88%;
+    }
+
+    .ki-msg.assistant {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.16), rgba(88, 28, 135, 0.12));
+      border: 1px solid rgba(139, 92, 246, 0.32);
+      color: #F5F5F7;
+      align-self: flex-start;
+      max-width: 94%;
+    }
+
+    .ki-msg-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #C4B5FD;
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+
+    .ki-status-bar {
+      margin-top: 1.15rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       ÜBER UNS SEKTION
+       ========================================================================== */
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    @media (min-width: 980px) {
+      .about-layout {
+        grid-template-columns: 1fr 1.1fr;
+        gap: 4.5rem;
+      }
+    }
+
+    .manifesto-card {
+      margin-top: 2rem;
+      padding: 1.75rem 2rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.11) 0%, rgba(20, 20, 27, 0.8) 100%);
+      border-left: 3px solid #8B5CF6;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      border-right: 1px solid rgba(255, 255, 255, 0.07);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .manifesto-quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+      font-weight: 600;
+      color: #FFFFFF;
+      line-height: 1.35;
+      margin-bottom: 0.65rem;
+    }
+
+    .manifesto-caption {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #C4B5FD;
+    }
+
+    .pillars-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .pillar-item {
+      padding: 1.45rem 1.65rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: flex-start;
+      gap: 1.15rem;
+      transition: border-color 0.35s ease, transform 0.35s var(--transition-smooth), background-color 0.35s ease;
+    }
+
+    .pillar-item:hover {
+      border-color: rgba(139, 92, 246, 0.38);
+      background: var(--bg-card-hover);
+      transform: translateX(4px);
+    }
+
+    .pillar-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(124, 58, 237, 0.14);
+      border: 1px solid rgba(139, 92, 246, 0.28);
+      color: #C4B5FD;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .pillar-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin-bottom: 0.25rem;
+    }
+
+    .pillar-text {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       KONTAKT SEKTION
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    @media (min-width: 960px) {
+      .contact-grid {
+        grid-template-columns: 1fr 1.1fr;
+        gap: 3rem;
+      }
+    }
+
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+    }
+
+    @media (min-width: 640px) {
+      .contact-card {
+        padding: 2.5rem;
+      }
+    }
+
+    .channel-box {
+      padding: 1.35rem;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 1.25rem;
+      transition: border-color 0.3s ease;
+    }
+
+    .channel-box:hover {
+      border-color: rgba(139, 92, 246, 0.35);
+    }
+
+    .channel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+
+    .channel-value {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      word-break: break-all;
+      margin-bottom: 1rem;
+    }
+
+    .channel-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .btn-sm {
+      padding: 0.6rem 1.05rem;
+      font-size: 0.84rem;
+    }
+
+    /* Interaktiver E-Mail-Composer (funktioniert direkt mit mailto: ohne tote Formulare) */
+    .form-group {
+      margin-bottom: 1.15rem;
+    }
+
+    .form-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 0.45rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      background: rgba(7, 7, 9, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: #8B5CF6;
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.18);
+    }
+
+    textarea.form-control {
+      min-height: 115px;
+      resize: vertical;
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 3.5rem 0 2.5rem;
+      background: #050507;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      justify-content: space-between;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    @media (min-width: 768px) {
+      .footer-top {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .footer-links a,
+    .footer-links button {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.25s ease;
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: #FFFFFF;
+    }
+
+    .footer-bottom {
+      padding-top: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      justify-content: space-between;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-bottom {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    /* ==========================================================================
+       MODALS (Projekt-Details & Studio-Hinweise)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(4, 4, 6, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 660px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #121218;
+      border: 1px solid rgba(139, 92, 246, 0.34);
+      border-radius: 22px;
+      padding: 2rem;
+      position: relative;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85), 0 0 50px rgba(124, 58, 237, 0.16);
+      transform: translateY(16px) scale(0.98);
+      transition: transform 0.35s var(--transition-smooth);
+    }
+
+    .modal-backdrop.active .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.25s ease;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* ==========================================================================
+       SCROLL REVEAL ANIMATIONEN
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s var(--transition-smooth), transform 0.8s var(--transition-smooth);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* Toast Benachrichtigung */
+    .toast {
+      position: fixed;
+      bottom: 1.75rem;
+      right: 1.75rem;
+      z-index: 95;
+      background: #181822;
+      border: 1px solid rgba(139, 92, 246, 0.55);
+      color: #FFFFFF;
+      padding: 0.85rem 1.25rem;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Subtiles cineastisches Filmkorn -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       NAVIGATION
+       ======================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#start" class="brand-logo" aria-label="SCHATTENBURG STUDIOS Startseite">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M5 19L12 5L19 19H15.2L12 12.4L8.8 19H5Z" fill="#F5F5F7"/>
+            <circle cx="12" cy="19.5" r="1.8" fill="#9333EA"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">SCHATTENBURG</span>
+          <span class="brand-sub">STUDIOS GMBH</span>
+        </span>
+      </a>
+
+      <nav aria-label="Hauptnavigation">
+        <ul class="nav-links">
+          <li><a href="#projekte" class="nav-link">Projekte</a></li>
+          <li><a href="#technology" class="nav-link">Technology</a></li>
+          <li><a href="#ueber-uns" class="nav-link">Über uns</a></li>
+          <li><a href="#kontakt" class="nav-link">Kontakt</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://filmwerkealpenblick-collab.github.io/SchattenburgKi/" target="_blank" rel="noopener noreferrer" class="nav-ki-pill" title="SCHATTENBURG KI in neuem Tab öffnen">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>SCHATTENBURG KI</span>
+        </a>
+
+        <button class="mobile-toggle" id="mobile-menu-btn" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-menu">
+          <svg id="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg id="icon-close" style="display:none;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menü Drawer -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <ul class="mobile-menu-links">
+      <li><a href="#start" class="mobile-nav-item">Start</a></li>
+      <li><a href="#projekte" class="mobile-nav-item">Unsere Projekte</a></li>
+      <li><a href="#technology" class="mobile-nav-item">Schattenburg Technology</a></li>
+      <li><a href="#ueber-uns" class="mobile-nav-item">Über uns</a></li>
+      <li><a href="#kontakt" class="mobile-nav-item">Kontakt</a></li>
+    </ul>
+    <a href="https://filmwerkealpenblick-collab.github.io/SchattenburgKi/" target="_blank" rel="noopener noreferrer" class="btn btn-violet">
+      <span>SCHATTENBURG KI öffnen →</span>
+    </a>
+  </div>
+
+  <main>
+    <!-- ======================================================================
+         1. HERO-BEREICH
+         ====================================================================== -->
+    <section class="hero" id="start">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-aurora" aria-hidden="true"></div>
+      <div class="hero-aurora-secondary" aria-hidden="true"></div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="hero-eyebrow reveal">
+          <span class="font-mono-label" style="color: #E4E4E7;">SCHATTENBURG STUDIOS</span>
+          <span style="color: rgba(255,255,255,0.2);">•</span>
+          <span class="hero-claim">„Stories after dark.“</span>
+        </div>
+
+        <h1 class="hero-title reveal reveal-delay-1">
+          <span>Wir erzählen Geschichten, die bleiben.</span>
+        </h1>
+
+        <p class="hero-subtitle reveal reveal-delay-2">
+          Filme, Hörspiele und kreative Projekte aus Bayern. Entwickelt mit Leidenschaft für Geschichten, die Menschen bewegen.
+        </p>
+
+        <div class="hero-cta-group reveal reveal-delay-3">
+          <a href="#projekte" class="btn btn-primary">
+            <span>Unsere Projekte</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <polyline points="19 12 12 19 5 12"></polyline>
+            </svg>
+          </a>
+          <a href="#ueber-uns" class="btn btn-secondary">
+            <span>Über uns</span>
+          </a>
+        </div>
+
+        <div class="hero-meta-bar reveal reveal-delay-3">
+          <div>
+            <div class="meta-item-label">Standort</div>
+            <div class="meta-item-value">Fischbachau, Bayern</div>
+          </div>
+          <div>
+            <div class="meta-item-label">Disziplinen</div>
+            <div class="meta-item-value">Film, Hörspiel &amp; Software</div>
+          </div>
+          <div>
+            <div class="meta-item-label">Software Flagship</div>
+            <div class="meta-item-value">SCHATTENBURG KI</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ======================================================================
+         2. UNSERE PROJEKTE
+         ====================================================================== -->
+    <section class="section-padding" id="projekte">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag font-mono-label">Produktionen &amp; Originals</div>
+          <h2 class="section-title">Unsere Projekte</h2>
+          <p class="section-lead">
+            Atmosphärisches Storytelling zwischen Spannung, Mystery und dichter Klangwelt – entwickelt und produziert in Oberbayern.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Projekt 1: DIE STUNDE -->
+          <article class="project-card reveal">
+            <div class="poster-wrapper">
+              <img
+                src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=900&q=80"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x900/111118/A78BFA?text=DIE+STUNDE';"
+                alt="Filmstill Konzept zu DIE STUNDE – Düstere Nachtatmosphäre"
+                class="poster-img"
+                loading="lazy"
+              />
+              <div class="poster-overlay">
+                <div class="poster-badges">
+                  <span class="badge-pill violet">Filmproduktion</span>
+                  <span class="badge-pill">Thriller / Drama</span>
+                </div>
+                <span class="poster-caption">A SCHATTENBURG ORIGINAL</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">DIE STUNDE</h3>
+              <p class="project-desc">
+                Wenn jede Sekunde über Wahrheit oder Schweigen entscheidet: Ein psychologisches Kammerspiel über Zeitdruck, Erinnerung und die Konsequenzen einer einzigen Nacht.
+              </p>
+              <button type="button" class="btn project-btn" data-project="die-stunde">
+                <span>Produktionsdetails ansehen</span>
+                <span>→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Projekt 2: DER FLÜSTERNDE WALD -->
+          <article class="project-card reveal reveal-delay-1">
+            <div class="poster-wrapper">
+              <img
+                src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=80"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x900/111118/A78BFA?text=DER+FLUESTERNDE+WALD';"
+                alt="Nebliger bayerischer Bergwald bei Dämmerung – DER FLÜSTERNDE WALD"
+                class="poster-img"
+                loading="lazy"
+              />
+              <div class="poster-overlay">
+                <div class="poster-badges">
+                  <span class="badge-pill violet">Mystery &amp; Sound</span>
+                  <span class="badge-pill">Film / Hörspiel</span>
+                </div>
+                <span class="poster-caption">STORIES AFTER DARK</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">DER FLÜSTERNDE WALD</h3>
+              <p class="project-desc">
+                Tief in den nebelverhangenen Wäldern Oberbayerns verschwimmen Realität und alte Legenden. Eine düstere Mystery-Erzählung mit intensivem 3D-Sounddesign.
+              </p>
+              <button type="button" class="btn project-btn" data-project="fluesternder-wald">
+                <span>Produktionsdetails ansehen</span>
+                <span>→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Projekt 3: WEITERE FILMPRODUKTIONEN -->
+          <article class="project-card reveal reveal-delay-2">
+            <div class="poster-wrapper">
+              <img
+                src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=80"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x900/111118/A78BFA?text=WEITERE+PRODUKTIONEN';"
+                alt="Kameraobjektiv und Filmset im dunklen Studio"
+                class="poster-img"
+                loading="lazy"
+              />
+              <div class="poster-overlay">
+                <div class="poster-badges">
+                  <span class="badge-pill violet">In Entwicklung</span>
+                  <span class="badge-pill">Film &amp; Audio</span>
+                </div>
+                <span class="poster-caption">SCHATTENBURG SLATE</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Weitere Filmproduktionen</h3>
+              <p class="project-desc">
+                Kurzfilme, originale Hörspiel-Reihen und kreative Konzeptstoffe in Entwicklung – von der ersten Drehbuchseite bis zur finalen Farbkorrektur und Tonmischung.
+              </p>
+              <button type="button" class="btn project-btn" data-project="weitere-produktionen">
+                <span>Einblick &amp; Mitwirken</span>
+                <span>→</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ======================================================================
+         3. SCHATTENBURG TECHNOLOGY & SCHATTENBURG KI
+         ====================================================================== -->
+    <section class="section-padding tech-section" id="technology">
+      <div class="container">
+        <div class="tech-showcase reveal">
+          <div class="tech-glow-orb" aria-hidden="true"></div>
+
+          <div class="tech-grid">
+            <div>
+              <div class="tech-badge font-mono-label">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span>SCHATTENBURG TECHNOLOGY</span>
+              </div>
+
+              <h2 class="tech-title">SCHATTENBURG KI</h2>
+
+              <p class="tech-desc">
+                Unser eigener KI-Assistent. Entwickelt als digitales Werkzeug für intelligente Gespräche und kreative Unterstützung.
+              </p>
+
+              <div class="tech-features">
+                <span class="tech-pill">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                  <span>Intelligente Gespräche</span>
+                </span>
+                <span class="tech-pill">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                  </svg>
+                  <span>Kreative Unterstützung</span>
+                </span>
+                <span class="tech-pill">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                    <line x1="12" y1="17" x2="12" y2="21"></line>
+                  </svg>
+                  <span>Direkt im Browser nutzbar</span>
+                </span>
+              </div>
+
+              <a
+                href="https://filmwerkealpenblick-collab.github.io/SchattenburgKi/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-violet"
+              >
+                <span>SCHATTENBURG KI öffnen →</span>
+              </a>
+            </div>
+
+            <!-- Visuelles Software-Produkt-Interface -->
+            <div class="ki-terminal-card" aria-label="Vorschau der SCHATTENBURG KI Oberfläche">
+              <div class="ki-terminal-header">
+                <div class="window-dots" aria-hidden="true">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <span class="font-mono-label" style="font-size: 0.65rem; color: #A78BFA;">SCHATTENBURG KI // WEB APP</span>
+              </div>
+
+              <div class="ki-chat-stream">
+                <div class="ki-msg user">
+                  Entwirf eine atmosphärische Eröffnungsszene für einen Thriller im nächtlichen Oberbayern.
+                </div>
+                <div class="ki-msg assistant">
+                  <span class="ki-msg-label">SCHATTENBURG KI</span>
+                  AUSSEN. BERGWALD BEI FISCHBACHAU – NACHT. Dichter Nebel kriecht über nasses Asphaltgestein. Ein einzelner Scheinwerfer schneidet durch die Dunkelheit, während in der Ferne eine Turmuhr schlägt …
+                </div>
+              </div>
+
+              <div class="ki-status-bar">
+                <span>STATUS: ONLINE</span>
+                <span style="color: #C4B5FD;">SCHATTENBURG TECHNOLOGY</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ======================================================================
+         4. ÜBER UNS
+         ====================================================================== -->
+    <section class="section-padding" id="ueber-uns">
+      <div class="container">
+        <div class="about-layout">
+          <div class="reveal">
+            <div class="section-tag font-mono-label">Das Studio</div>
+            <h2 class="section-title">Unabhängiges Storytelling aus Fischbachau.</h2>
+            <p class="section-lead" style="margin-bottom: 1.25rem;">
+              SCHATTENBURG STUDIOS GmbH ist ein unabhängiges Filmstudio und Kreativhaus aus Fischbachau in Bayern. Wir verbinden klassische Filmkunst und atmosphärisches Hörspiel-Design mit moderner Softwareentwicklung.
+            </p>
+            <p class="section-lead">
+              Unser Anspruch ist klar: Stoffe entwickeln, die Haltung zeigen, visuell präzise inszeniert sind und auch nach dem Abspann nachhallen.
+            </p>
+
+            <blockquote class="manifesto-card">
+              <p class="manifesto-quote">„Eigenes Ding machen statt Trends hinterherlaufen.“</p>
+              <footer class="manifesto-caption">Leitsatz — SCHATTENBURG STUDIOS GmbH</footer>
+            </blockquote>
+          </div>
+
+          <div class="pillars-list reveal reveal-delay-1">
+            <div class="pillar-item">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                  <line x1="7" y1="2" x2="7" y2="22"></line>
+                  <line x1="17" y1="2" x2="17" y2="22"></line>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                </svg>
+              </div>
+              <div>
+                <h3 class="pillar-title">Kreative Filmproduktionen</h3>
+                <p class="pillar-text">Cineastische Bildsprache, präzises Lichtdesign und durchdachte Inszenierung für Kurzfilme und eigene Filmformate.</p>
+              </div>
+            </div>
+
+            <div class="pillar-item">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="pillar-title">Eigene Geschichten und Drehbücher</h3>
+                <p class="pillar-text">Originale Stoffe von der ersten Idee über Figurenzeichnung und Dramaturgie bis zum drehfertigen Skript.</p>
+              </div>
+            </div>
+
+            <div class="pillar-item">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+                  <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="pillar-title">Hörspiele und Sounddesign</h3>
+                <p class="pillar-text">Immersive Klangwelten, räumliche Atmosphäre und nuancierte Sprachregie, die Kopfkino entstehen lassen.</p>
+              </div>
+            </div>
+
+            <div class="pillar-item">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="pillar-title">Zusammenarbeit mit Schauspielern und Kreativen</h3>
+                <p class="pillar-text">Enge Partnerschaften mit Darstellern, Sprechern, Kameraleuten und Künstlern auf Augenhöhe.</p>
+              </div>
+            </div>
+
+            <div class="pillar-item">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3 class="pillar-title">Entwicklung eigener digitaler Produkte</h3>
+                <p class="pillar-text">Mit SCHATTENBURG TECHNOLOGY entstehen eigene Web-Anwendungen und KI-Werkzeuge wie SCHATTENBURG KI.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ======================================================================
+         5. KONTAKT
+         ====================================================================== -->
+    <section class="section-padding" id="kontakt">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag font-mono-label">Verbindung aufnehmen</div>
+          <h2 class="section-title">Kontakt</h2>
+          <p class="section-lead">
+            Für Projektanfragen, kreative Kooperationen, Casting-Kontakt oder Austausch zu unseren Produktionen und Softwareprojekten.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Direkte Kanäle -->
+          <div class="contact-card reveal">
+            <h3 class="font-display" style="font-size: 1.35rem; margin-bottom: 1.5rem;">Direkte Kanäle</h3>
+
+            <div class="channel-box">
+              <div class="channel-header">
+                <span class="font-mono-label" style="color: #A78BFA;">Offizielle E-Mail</span>
+              </div>
+              <div class="channel-value">schattenburg.studios@gmail.com</div>
+              <div class="channel-actions">
+                <a href="mailto:schattenburg.studios@gmail.com?subject=Anfrage%20an%20SCHATTENBURG%20STUDIOS" class="btn btn-primary btn-sm">
+                  <span>E-Mail schreiben</span>
+                </a>
+                <button type="button" class="btn btn-secondary btn-sm" id="copy-email-btn">
+                  <span>Adresse kopieren</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="channel-box" style="margin-bottom: 1.5rem;">
+              <div class="channel-header">
+                <span class="font-mono-label" style="color: #A78BFA;">Offizieller Kanal</span>
+              </div>
+              <div class="channel-value">@SchattenburgStudios</div>
+              <div class="channel-actions">
+                <a href="https://www.youtube.com/@SchattenburgStudios" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                  </svg>
+                  <span>YouTube öffnen →</span>
+                </a>
+              </div>
+            </div>
+
+            <div style="padding-top: 0.75rem; border-top: 1px solid rgba(255,255,255,0.07); color: var(--text-muted); font-size: 0.88rem;">
+              <strong style="color: var(--text-primary); font-weight: 500;">SCHATTENBURG STUDIOS GmbH</strong><br />
+              Fischbachau, Bayern, Deutschland
+            </div>
+          </div>
+
+          <!-- Funktionaler E-Mail-Anfrage-Generator -->
+          <div class="contact-card reveal reveal-delay-1">
+            <h3 class="font-display" style="font-size: 1.35rem; margin-bottom: 0.45rem;">Nachricht vorbereiten</h3>
+            <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 1.5rem;">
+              Wähle ein Thema und öffne deine Nachricht direkt vorformatiert in deinem E-Mail-Programm.
+            </p>
+
+            <form id="contact-composer">
+              <div class="form-group">
+                <label for="contact-topic" class="form-label">Anliegen</label>
+                <select id="contact-topic" class="form-control">
+                  <option value="Allgemeine Anfrage">Allgemeine Anfrage</option>
+                  <option value="Film- oder Hörspielprojekt">Film- oder Hörspielprojekt</option>
+                  <option value="Zusammenarbeit / Schauspiel & Kreativ">Zusammenarbeit / Schauspiel &amp; Kreativ</option>
+                  <option value="SCHATTENBURG TECHNOLOGY / KI">SCHATTENBURG TECHNOLOGY / KI</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-name" class="form-label">Dein Name</label>
+                <input type="text" id="contact-name" class="form-control" placeholder="Vor- und Nachname" required />
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message" class="form-label">Nachricht</label>
+                <textarea id="contact-message" class="form-control" placeholder="Erzähl uns kurz von deinem Anliegen oder deiner Idee..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-violet" style="width: 100%;">
+                <span>In E-Mail-Programm öffnen →</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="brand-title" style="font-size: 1.05rem; margin-bottom: 0.25rem;">SCHATTENBURG STUDIOS GmbH</div>
+          <div style="color: var(--text-muted); font-size: 0.88rem;">Fischbachau, Bayern, Deutschland • <em style="color: #C4B5FD;">Stories after dark.</em></div>
+        </div>
+
+        <ul class="footer-links">
+          <li><a href="#projekte">Projekte</a></li>
+          <li><a href="#technology">Technology</a></li>
+          <li><a href="#ueber-uns">Über uns</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+          <li><a href="https://filmwerkealpenblick-collab.github.io/SchattenburgKi/" target="_blank" rel="noopener noreferrer">SCHATTENBURG KI</a></li>
+          <li><button type="button" id="open-legal-btn">Rechtliche Hinweise</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="current-year">2026</span> SCHATTENBURG STUDIOS GmbH. Alle Rechte vorbehalten.</span>
+        <span class="font-mono-label" style="font-size: 0.68rem;">FISCHBACHAU • BAYERN</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       PROJEKT-DETAIL MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="close-project-modal" aria-label="Fenster schließen">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="font-mono-label" id="modal-project-tag" style="color: #A78BFA; margin-bottom: 0.5rem;">PRODUKTION</div>
+      <h3 class="font-display" id="modal-project-title" style="font-size: 1.9rem; margin-bottom: 1rem;">Projekttitel</h3>
+      <p id="modal-project-synopsis" style="color: var(--text-secondary); line-height: 1.72; margin-bottom: 1.5rem;"></p>
+
+      <div id="modal-project-specs" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; padding: 1.15rem; border-radius: 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); margin-bottom: 1.75rem;"></div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+        <a href="#kontakt" id="modal-inquire-btn" class="btn btn-violet btn-sm">
+          <span>Anfrage zu diesem Projekt stellen →</span>
+        </a>
+        <a href="https://www.youtube.com/@SchattenburgStudios" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+          <span>YouTube-Kanal besuchen</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       RECHTLICHE HINWEISE MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="close-legal-modal" aria-label="Fenster schließen">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="font-mono-label" style="color: #A78BFA; margin-bottom: 0.5rem;">ANGABEN &amp; KONTAKT</div>
+      <h3 class="font-display" id="legal-modal-title" style="font-size: 1.65rem; margin-bottom: 1rem;">SCHATTENBURG STUDIOS GmbH</h3>
+      <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 1rem;">
+        <strong style="color: #FFFFFF;">Unternehmen:</strong> SCHATTENBURG STUDIOS GmbH<br />
+        <strong style="color: #FFFFFF;">Standort:</strong> Fischbachau, Bayern, Deutschland<br />
+        <strong style="color: #FFFFFF;">Tätigkeitsbereiche:</strong> Filmproduktion, Hörspiele, Kreativprojekte und Softwareentwicklung<br />
+        <strong style="color: #FFFFFF;">E-Mail:</strong> schattenburg.studios@gmail.com<br />
+        <strong style="color: #FFFFFF;">YouTube:</strong> @SchattenburgStudios
+      </p>
+      <p style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.65;">
+        Hinweis zum Datenschutz: Diese Website verwendet keine Tracking-Cookies von Drittanbietern. Beim Aufruf externer Dienste (wie YouTube oder SCHATTENBURG KI) gelten die Datenschutzbestimmungen der jeweiligen Plattform.
+      </p>
+    </div>
+  </div>
+
+  <!-- Feedback Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span style="color: #A855F7;">✓</span>
+    <span id="toast-text">In die Zwischenablage kopiert.</span>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. AKTUELLES JAHR IM FOOTER
+         ---------------------------------------------------------------------- */
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      /* ----------------------------------------------------------------------
+         2. NAVIGATION SCROLL-EFFEKT & ACTIVE LINK HIGHLIGHTING
+         ---------------------------------------------------------------------- */
+      const navbar = document.getElementById('navbar');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sections = document.querySelectorAll('section[id]');
+
+      function handleScroll() {
+        if (window.scrollY > 36) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+
+        let currentSectionId = '';
+        const scrollPos = window.scrollY + 180;
+
+        sections.forEach((sec) => {
+          const top = sec.offsetTop;
+          const height = sec.offsetHeight;
+          if (scrollPos >= top && scrollPos < top + height) {
+            currentSectionId = sec.getAttribute('id');
+          }
+        });
+
+        navLinks.forEach((link) => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === '#' + currentSectionId) {
+            link.classList.add('active');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+
+      /* ----------------------------------------------------------------------
+         3. MOBILE MENÜ STEUERUNG
+         ---------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconMenu = document.getElementById('icon-menu');
+      const iconClose = document.getElementById('icon-close');
+      const mobileNavItems = document.querySelectorAll('.mobile-nav-item');
+
+      function toggleMobileMenu(forceState) {
+        const isOpen = typeof forceState === 'boolean'
+          ? forceState
+          : !mobileMenu.classList.contains('open');
+
+        mobileMenu.classList.toggle('open', isOpen);
+        mobileMenu.setAttribute('aria-hidden', String(!isOpen));
+        mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+        iconMenu.style.display = isOpen ? 'none' : 'block';
+        iconClose.style.display = isOpen ? 'block' : 'none';
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+      }
+
+      mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+      mobileNavItems.forEach((item) => {
+        item.addEventListener('click', () => toggleMobileMenu(false));
+      });
+
+      /* ----------------------------------------------------------------------
+         4. SANFTE SCROLL-REVEALS (IntersectionObserver)
+         ---------------------------------------------------------------------- */
+      const revealElements = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+
+        revealElements.forEach((el) => revealObserver.observe(el));
+      } else {
+        revealElements.forEach((el) => el.classList.add('visible'));
+      }
+
+      /* ----------------------------------------------------------------------
+         5. PROJEKT-DETAILS MODAL (Keine toten Buttons)
+         ---------------------------------------------------------------------- */
+      const projectData = {
+        'die-stunde': {
+          tag: 'FILMPRODUKTION • THRILLER / DRAMA',
+          title: 'DIE STUNDE',
+          synopsis:
+            'In einer einzigen, unerbittlichen Stunde verdichten sich Misstrauen, Erinnerung und moralische Entscheidungen zu einem atmosphärischen Kammerspiel. Entwickelt von SCHATTENBURG STUDIOS mit Fokus auf präzise Kameraführung, reduzierte Lichtsetzung und spannungsgeladene Dialoge.',
+          specs: [
+            { label: 'Format', value: 'Kurzfilm / Drama' },
+            { label: 'Produktion', value: 'SCHATTENBURG STUDIOS' },
+            { label: 'Drehort', value: 'Oberbayern' }
+          ]
+        },
+        'fluesternder-wald': {
+          tag: 'MYSTERY • FILM & HÖRSPIEL',
+          title: 'DER FLÜSTERNDE WALD',
+          synopsis:
+            'Zwischen dichtem Bergnebel und vergessenen Pfaden in Bayern entsteht eine unheimliche Sogwirkung. DER FLÜSTERNDE WALD verbindet düsteres visuelles Storytelling mit einem vielschichtigen Hörspiel- und Sounddesign-Konzept.',
+          specs: [
+            { label: 'Format', value: 'Mystery-Produktion' },
+            { label: 'Fokus', value: 'Atmosphäre & Sounddesign' },
+            { label: 'Region', value: 'Fischbachau & Umgebung' }
+          ]
+        },
+        'weitere-produktionen': {
+          tag: 'SLATE & ENTWICKLUNG',
+          title: 'Weitere Filmproduktionen',
+          synopsis:
+            'Neben unseren Hauptprojekten arbeitet SCHATTENBURG STUDIOS kontinuierlich an neuen Drehbüchern, eigenständigen Hörspiel-Episoden und visuellen Konzeptstudien. Wir suchen laufend den Austausch mit engagierten Schauspielern, Sprechern und Kreativen.',
+          specs: [
+            { label: 'Bereiche', value: 'Film, Hörspiel, Skript' },
+            { label: 'Kollaboration', value: 'Schauspiel & Crew' },
+            { label: 'Leitsatz', value: 'Stories after dark.' }
+          ]
+        }
+      };
+
+      const projectModal = document.getElementById('project-modal');
+      const modalTag = document.getElementById('modal-project-tag');
+      const modalTitle = document.getElementById('modal-project-title');
+      const modalSynopsis = document.getElementById('modal-project-synopsis');
+      const modalSpecs = document.getElementById('modal-project-specs');
+      const modalInquireBtn = document.getElementById('modal-inquire-btn');
+      const closeProjectModalBtn = document.getElementById('close-project-modal');
+
+      function openProjectModal(key) {
+        const data = projectData[key];
+        if (!data) return;
+
+        modalTag.textContent = data.tag;
+        modalTitle.textContent = data.title;
+        modalSynopsis.textContent = data.synopsis;
+
+        modalSpecs.innerHTML = data.specs
+          .map(
+            (s) => `
+            <div>
+              <div class="meta-item-label">${s.label}</div>
+              <div class="meta-item-value">${s.value}</div>
+            </div>
+          `
+          )
+          .join('');
+
+        modalInquireBtn.onclick = function () {
+          closeAllModals();
+          const topicSelect = document.getElementById('contact-topic');
+          const msgField = document.getElementById('contact-message');
+          if (topicSelect) topicSelect.value = 'Film- oder Hörspielprojekt';
+          if (msgField) {
+            msgField.value = `Hallo SCHATTENBURG STUDIOS,\n\nich möchte gerne mehr über das Projekt „${data.title}“ erfahren.`;
+          }
+        };
+
+        projectModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      document.querySelectorAll('[data-project]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openProjectModal(btn.getAttribute('data-project'));
+        });
+      });
+
+      /* Rechtliche Hinweise Modal */
+      const legalModal = document.getElementById('legal-modal');
+      const openLegalBtn = document.getElementById('open-legal-btn');
+      const closeLegalModalBtn = document.getElementById('close-legal-modal');
+
+      openLegalBtn.addEventListener('click', () => {
+        legalModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      });
+
+      function closeAllModals() {
+        projectModal.classList.remove('active');
+        legalModal.classList.remove('active');
+        if (!mobileMenu.classList.contains('open')) {
+          document.body.style.overflow = '';
+        }
+      }
+
+      closeProjectModalBtn.addEventListener('click', closeAllModals);
+      closeLegalModalBtn.addEventListener('click', closeAllModals);
+
+      [projectModal, legalModal].forEach((backdrop) => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) closeAllModals();
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeAllModals();
+          toggleMobileMenu(false);
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         6. E-MAIL KOPIEREN & KONTAKT-COMPOSER
+         ---------------------------------------------------------------------- */
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      let toastTimer;
+
+      function showToast(message) {
+        toastText.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 3000);
+      }
+
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      copyEmailBtn.addEventListener('click', () => {
+        const email = 'schattenburg.studios@gmail.com';
+        const tempInput = document.createElement('input');
+        tempInput.value = email;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showToast('E-Mail-Adresse kopiert: ' + email);
+        } catch (err) {
+          showToast('E-Mail: ' + email);
+        }
+        document.body.removeChild(tempInput);
+      });
+
+      const contactComposer = document.getElementById('contact-composer');
+      contactComposer.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const topic = document.getElementById('contact-topic').value;
+        const name = document.getElementById('contact-name').value.trim();
+        const message = document.getElementById('contact-message').value.trim();
+
+        const subject = encodeURIComponent(`[SCHATTENBURG STUDIOS] ${topic} – ${name}`);
+        const body = encodeURIComponent(
+          `Hallo SCHATTENBURG STUDIOS,\n\n${message}\n\nViele Grüße\n${name}`
+        );
+
+        showToast('E-Mail-Entwurf wird geöffnet...');
+        window.location.href = `mailto:schattenburg.studios@gmail.com?subject=${subject}&body=${body}`;
+      });
+
+      /* ----------------------------------------------------------------------
+         7. SUBTILE HERO-PARTIKEL (Atmosphärischer Staub im Kinolicht)
+         ---------------------------------------------------------------------- */
+      const canvas = document.getElementById('hero-canvas');
+      const ctx = canvas ? canvas.getContext('2d') : null;
+      let particles = [];
+      let width = 0;
+      let height = 0;
+
+      function resizeCanvas() {
+        if (!canvas) return;
+        width = canvas.width = canvas.offsetWidth;
+        height = canvas.height = canvas.offsetHeight;
+      }
+
+      function initParticles() {
+        if (!ctx) return;
+        particles = [];
+        const count = Math.min(48, Math.floor((width * height) / 26000));
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 1.6 + 0.4,
+            vx: (Math.random() - 0.5) * 0.18,
+            vy: -Math.random() * 0.22 - 0.05,
+            alpha: Math.random() * 0.45 + 0.1,
+            violet: Math.random() > 0.65
+          });
+        }
+      }
+
+      function animateParticles() {
+        if (!ctx) return;
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.y < -10) p.y = height + 10;
+          if (p.x < -10) p.x = width + 10;
+          if (p.x > width + 10) p.x = -10;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.violet
+            ? `rgba(167, 139, 250, ${p.alpha})`
+            : `rgba(245, 245, 247, ${p.alpha * 0.65})`;
+          ctx.fill();
+        }
+
+        requestAnimationFrame(animateParticles);
+      }
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        initParticles();
+      });
+
+      window.addEventListener('load', () => {
+        resizeCanvas();
+        initParticles();
+        animateParticles();
+      });
+    })();
+  </script>
+</body>
+</html>
